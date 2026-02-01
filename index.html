@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ირაკლი | Backend Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --accent: #00d4aa;
+            --accent-dim: #00d4aa33;
+            --text-primary: #e8e8ed;
+            --text-secondary: #8888a0;
+            --text-dim: #5a5a70;
+            --border: #2a2a3a;
+            --gradient-start: #00d4aa;
+            --gradient-end: #007a6a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Background Grid Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 80px 0 60px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .status-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--accent);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--accent-dim); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 8px transparent; }
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 32px;
+        }
+
+        .tagline span {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--accent);
+            background: var(--accent-dim);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent-dim);
+            transform: translateY(-2px);
+        }
+
+        .skill-category h3 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 6px 0;
+            color: var(--text-secondary);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-list li::before {
+            content: '→';
+            color: var(--text-dim);
+            font-size: 12px;
+        }
+
+        /* Projects */
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gradient-start), var(--gradient-end));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-dim);
+            transform: translateX(4px);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .project-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            background: var(--bg-secondary);
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--accent);
+            text-decoration: none;
+            transition: gap 0.2s ease;
+        }
+
+        .project-link:hover {
+            gap: 10px;
+        }
+
+        /* Links Section */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .link-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-secondary);
+        }
+
+        .link-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-dim);
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        .link-text {
+            font-weight: 500;
+        }
+
+        .link-sub {
+            font-size: 13px;
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .footer-text span {
+            color: var(--accent);
+        }
+
+        /* Mobile */
+        @media (max-width: 640px) {
+            header {
+                padding: 60px 0 40px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="status-line">
+                <span class="status-dot"></span>
+                <span>Available for opportunities</span>
+            </div>
+            <h1>ირაკლი ტორუა</h1>
+            <p class="tagline">Backend Developer <span>|</span> C# .NET <span>|</span> Payment Systems</p>
+            <p class="intro-text">
+                3+ წლიანი გამოცდილება C# .NET და MSSQL-ში. ვმუშაობ Payment Processing სისტემებზე, 
+                Clean Architecture პრინციპებით. მაინტერესებს Theoretical Computer Science და 
+                AI-ს გამოყენება ინდუსტრიაში.
+            </p>
+        </header>
+
+        <!-- Skills Section -->
+        <section>
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Skills & Tools</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Backend</h3>
+                    <ul class="skill-list">
+                        <li>C# / .NET Core</li>
+                        <li>ASP.NET Web API</li>
+                        <li>Entity Framework</li>
+                        <li>Clean Architecture</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Database</h3>
+                    <ul class="skill-list">
+                        <li>MSSQL Server</li>
+                        <li>Stored Procedures</li>
+                        <li>Oracle (Linked Server)</li>
+                        <li>Query Optimization</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>DevOps & Tools</h3>
+                    <ul class="skill-list">
+                        <li>Git / GitHub</li>
+                        <li>Docker Basics</li>
+                        <li>Postman / API Testing</li>
+                        <li>Visual Studio / Rider</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Interests</h3>
+                    <ul class="skill-list">
+                        <li>Automata Theory</li>
+                        <li>Computational Complexity</li>
+                        <li>AI Applications</li>
+                        <li>System Design</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section>
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Projects</h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-title">Transaction Validator</span>
+                    <span class="project-tag">Python</span>
+                </div>
+                <p class="project-desc">
+                    გადახდის ტრანზაქციების ვალიდაციის სისტემა. IBAN ვალიდაცია, 
+                    დღიური ლიმიტების კონტროლი, ბალანსის შემოწმება. Clean Architecture პრინციპებით.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Dataclasses</span>
+                    <span class="tech-tag">Unit Testing</span>
+                </div>
+                <a href="https://github.com/IrakliTorua/transactionvalidator" class="project-link">
+                    View on GitHub →
+                </a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-title">AI Test Generator</span>
+                    <span class="project-tag">AI Project</span>
+                </div>
+                <p class="project-desc">
+                    AI-ზე დაფუძნებული API Test Case გენერატორი. ავტომატურად ქმნის 
+                    positive, negative, edge case და security ტესტებს endpoint-ებისთვის.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">AI/ML Concepts</span>
+                    <span class="tech-tag">API Testing</span>
+                </div>
+                <a href="https://github.com/IrakliTorua/ai_test_generator" class="project-link">
+                    View on GitHub →
+                </a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-title">Payment System Refactoring</span>
+                    <span class="project-tag">Work Project</span>
+                </div>
+                <p class="project-desc">
+                    SQL Stored Procedure ლოგიკის მიგრაცია Clean Architecture-ზე. 
+                    Provider limits, balance checking, transaction validation სერვისები.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-tag">C#</span>
+                    <span class="tech-tag">.NET</span>
+                    <span class="tech-tag">MSSQL</span>
+                    <span class="tech-tag">DI</span>
+                </div>
+                <span class="project-link" style="color: var(--text-dim);">
+                    Private Repository
+                </span>
+            </div>
+        </section>
+
+        <!-- Links Section -->
+        <section>
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Connect</h2>
+            </div>
+            <div class="links-grid">
+                <a href="https://github.com/IrakliTorua" class="link-card" target="_blank">
+                    <div class="link-icon">📦</div>
+                    <div>
+                        <div class="link-text">GitHub</div>
+                        <div class="link-sub">IrakliTorua</div>
+                    </div>
+                </a>
+                <a href="https://linkedin.com/in/Irakli-Torua" class="link-card" target="_blank">
+                    <div class="link-icon">💼</div>
+                    <div>
+                        <div class="link-text">LinkedIn</div>
+                        <div class="link-sub">/in/Irakli-Torua</div>
+                    </div>
+                </a>
+                <a href="mailto:iraklitorua2002@gmail.com" class="link-card">
+                    <div class="link-icon">✉️</div>
+                    <div>
+                        <div class="link-text">Email</div>
+                        <div class="link-sub">Contact me</div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p class="footer-text">
+                Built with <span>♥</span> in Tbilisi, Georgia · 2026
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
